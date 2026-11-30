@@ -1507,8 +1507,8 @@ class _DetailPageState extends State<DetailPage> {
     final television = AppScope.of(context).television;
     final extent = descriptive
         ? math.max(
-            television ? 64.0 : 54.0,
-            MediaQuery.textScalerOf(context).scale(m.cellText) * 2 + 22,
+            television ? 76.0 : 66.0,
+            MediaQuery.textScalerOf(context).scale(m.cellText) * 3 + 24,
           )
         : math.max(
             m.cell,
@@ -1669,18 +1669,27 @@ class _EpisodeCell extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onPressed,
+            // 网盘文件名很长，长按可以看完整名字。
+            onLongPress: descriptive
+                ? () => ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(label),
+                      duration: const Duration(seconds: 4),
+                    ),
+                  )
+                : null,
             child: Stack(
               fit: StackFit.expand,
               children: [
                 Center(
                   child: Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: descriptive ? 10 : 4,
+                      horizontal: descriptive ? 8 : 4,
                       vertical: descriptive ? 6 : 2,
                     ),
                     child: Text(
                       label,
-                      maxLines: descriptive ? 2 : 1,
+                      maxLines: descriptive ? 3 : 1,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
                       style: TextStyle(

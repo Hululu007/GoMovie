@@ -280,7 +280,7 @@ class _EpisodeGridState extends State<EpisodeGrid> {
       );
       final scaler = MediaQuery.textScalerOf(context);
       _activeCellHeight = descriptive
-          ? (scaler.scale(13) * 2.4 + 20).clamp(_descriptiveCellHeight, 78.0)
+          ? (scaler.scale(13) * 3.5 + 20).clamp(_descriptiveCellHeight, 104.0)
           : (scaler.scale(14) + 28).clamp(_cellHeight, 64.0);
       final effectiveMinWidth =
           widget.minCellWidth ?? (descriptive ? 148.0 : 56.0);
@@ -498,6 +498,15 @@ class _EpisodeCell extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onPressed,
+            // 网盘文件名常常很长，三行也放不下时，长按把完整名字弹出来。
+            onLongPress: descriptive
+                ? () => ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(label),
+                      duration: const Duration(seconds: 4),
+                    ),
+                  )
+                : null,
             child: Stack(
               fit: StackFit.expand,
               children: [
@@ -521,7 +530,7 @@ class _EpisodeCell extends StatelessWidget {
                         Flexible(
                           child: Text(
                             label,
-                            maxLines: descriptive ? 2 : 1,
+                            maxLines: descriptive ? 3 : 1,
                             overflow: TextOverflow.ellipsis,
                             textAlign: TextAlign.center,
                             style: TextStyle(
